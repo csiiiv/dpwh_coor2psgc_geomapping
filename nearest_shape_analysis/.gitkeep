@@ -1,0 +1,28 @@
+# DPWH GEOMAP - Nearest Shape Analysis
+
+Organized directory structure for analyzing DPWH infrastructure projects with geographic coordinates and nearest barangay polygon matching.
+
+## Quick Start
+
+```bash
+cd nearest_shape_analysis
+
+# Generate map data
+python3 scripts/convert_csv_to_geojson.py
+
+# Serve map locally
+cd web
+python3 -m http.server 8000
+```
+
+## Directory Structure
+
+```
+nearest_shape_analysis/
+├── data/              # Source and processed data
+├── docs/              # Documentation and analysis reports
+├── scripts/           # Python analysis scripts
+└── web/               # Interactive map visualization
+```
+
+For detailed information, see [README.md](./nearest_shape_analysis/README.md).

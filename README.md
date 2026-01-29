@@ -41,6 +41,10 @@ DPWH_GEOMAP/
 │   ├── COMBINED_GEOMAP_CONCEPT.md # Design: single vs batch modes, API, config, perf
 │   ├── nearest_shape_reference.md   # Reference for nearest-neighbor implementation
 │   └── README.md                  # Combined geomapper quick start
+├── nearest_shape_analysis/        # Analysis of nearest-match and no-PSGC entries
+│   ├── scripts (extract out-of-bounds, nearest/no-PSGC, distance bins)
+│   ├── docs (summaries, distance analysis, samples per bin)
+│   └── result CSVs (out_of_bounds, nearest_match, no_psgc, bins, samples)
 └── parquet/                    # DPWH project data (input and enriched outputs)
 ```
 

@@ -35,6 +35,4 @@ result = mapper.geomap_point(14.5995, 120.9842)
 df = mapper.geomap_batch(df, lat_col="latitude", lon_col="longitude")
 ```
 
----
-
-**Full concept doc:** [COMBINED_GEOMAP_CONCEPT.md](./COMBINED_GEOMAP_CONCEPT.md) — overview, dual modes, unified API, when to use which mode, configuration, performance, and usage examples.
+---**Full concept doc:** [COMBINED_GEOMAP_CONCEPT.md](./COMBINED_GEOMAP_CONCEPT.md) — overview, dual modes, unified API, when to use which mode, configuration, performance, and usage examples.

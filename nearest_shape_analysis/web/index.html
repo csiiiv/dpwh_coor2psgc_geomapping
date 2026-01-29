@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPWH Project Locations Map</title>
+    <script src="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.js"></script>
+    <link href="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="map">
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Loading project locations...</p>
+        </div>
+    </div>
+    <div id="legend" class="legend">
+        <h3>DPWH Projects</h3>
+
+        <div class="legend-section">
+            <h4>Map Style</h4>
+            <div class="style-switcher" id="style-switcher">
+                <button class="style-button active" data-style="osm">
+                    <span>🗺️</span> Streets
+                </button>
+                <button class="style-button" data-style="satellite">
+                    <span>🛰️</span> Satellite
+                </button>
+                <button class="style-button" data-style="terrain">
+                    <span>🏔️</span> Terrain
+                </button>
+                <button class="style-button" data-style="dark">
+                    <span>🌙</span> Dark
+                </button>
+            </div>
+        </div>
+        
+        <div class="legend-section">
+            <h4>Project Type</h4>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #ef4444;"></span>
+                <span>Contracts</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #3b82f6;"></span>
+                <span>Components</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #9333ea;"></span>
+                <span>Contract + Component</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background-color: #eab308;"></span>
+                <span>Multiple Entries</span>
+            </div>
+        </div>
+
+        <div class="legend-section">
+            <h4>Distance to Barangay</h4>
+            <div class="filter-controls">
+                <label class="filter-label">
+                    <input type="checkbox" id="show-all" checked>
+                    Show All
+                </label>
+            </div>
+            <div id="distance-filters" class="distance-filters">
+                <!-- Filters will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="legend-stats" id="legend-stats">
+            <p>Loading...</p>
+        </div>
+        <div class="legend-stats" id="filter-stats">
+            <p>Showing: <span id="visible-count">0</span> of <span id="total-count">0</span></p>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

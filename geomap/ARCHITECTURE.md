@@ -446,9 +446,7 @@ mapper = PSGCGeomapper(
 )
 ```
 
-**Parameters:**
-
-| Parameter | Type | Default | Effect |
+**Parameters:**| Parameter | Type | Default | Effect |
 |-----------|------|---------|--------|
 | `shapefile_dir` | Path | `philippines-psgc-shapefiles/data/2023` | Directory with PSGC shapefiles |
 | `cache_size` | int | `10000` | Max entries in LRU cache |
