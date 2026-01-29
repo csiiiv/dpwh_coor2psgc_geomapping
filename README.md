@@ -13,6 +13,7 @@ Designed for DPWH project data enrichment, but applicable to any Philippine coor
 - **Nearest-neighbor fallback** — for points outside all polygons, using `gpd.sjoin_nearest` (configurable max distance)
 - **Modular architecture** — separate modules for config, single mode, batch mode, PSGC name lookups
 - **Parquet enrichment scripts** — ready-to-run CLI tools for DPWH project parquets
+- **Interactive web visualization** — MapLibre GL JS-based map for visualizing DPWH project locations with filtering and multi-marker support
 
 ---
 
@@ -41,10 +42,29 @@ DPWH_GEOMAP/
 │   ├── COMBINED_GEOMAP_CONCEPT.md # Design: single vs batch modes, API, config, perf
 │   ├── nearest_shape_reference.md   # Reference for nearest-neighbor implementation
 │   └── README.md                  # Combined geomapper quick start
-├── nearest_shape_analysis/        # Analysis of nearest-match and no-PSGC entries
-│   ├── scripts (extract out-of-bounds, nearest/no-PSGC, distance bins)
-│   ├── docs (summaries, distance analysis, samples per bin)
-│   └── result CSVs (out_of_bounds, nearest_match, no_psgc, bins, samples)
+├── nearest_shape_analysis/        # Analysis and visualization of DPWH projects
+│   ├── web/                      # Interactive web visualization (MapLibre GL JS)
+│   │   ├── index.html           # Main HTML page with map UI
+│   │   ├── main.js              # Map logic, filtering, popups, style switching
+│   │   ├── style.css            # Custom styles for map, legend, popups
+│   │   ├── locations.geojson    # Raw GeoJSON (4,126 locations)
+│   │   └── locations_grouped.geojson  # Grouped GeoJSON with pre-built popups
+│   ├── scripts/                 # Data processing and conversion scripts
+│   │   ├── convert_csv_to_geojson.py       # CSV → GeoJSON conversion
+│   │   ├── preprocess_locations.py         # Group locations, build popups
+│   │   ├── extract_out_of_bounds_to_csv.py # Extract out-of-bounds entries
+│   │   ├── extract_nearest_and_no_psgc_to_csv.py # Extract nearest/no-PSGC entries
+│   │   └── analyze_nearest_distance_bins.py    # Analyze distance distributions
+│   ├── data/                    # Source CSV data
+│   │   ├── nearest_match_entries.csv  # 4,126 projects with PSGC info
+│   │   └── out_of_bounds_entries.csv  # Projects outside Philippines bounds
+│   └── docs/                    # Analysis documentation and samples
+│       ├── maplibre-reference.md           # MapLibre GL JS reference
+│       ├── nearest_and_no_psgc_summary.md  # Summary of nearest/no-PSGC entries
+│       ├── nearest_distance_analysis.md    # Distance distribution analysis
+│       ├── nearest_distance_bins.csv       # Distance bin definitions
+│       ├── nearest_distance_bin_samples.*  # Sample entries per bin
+│       └── *.csv                           # Various analysis result CSVs
 └── parquet/                    # DPWH project data (input and enriched outputs)
 ```
 
@@ -115,6 +135,63 @@ The output parquet will include:
 - `matched` – whether the point matched a barangay polygon
 - `match_method` – `'within'` for exact matches, `'nearest'` for fallback, or `None`
 - `nearest_distance_m` – distance (meters) to nearest polygon (when match_method='nearest')
+
+### Visualize projects on an interactive map
+
+The `nearest_shape_analysis/web/` directory contains a complete web-based visualization system powered by MapLibre GL JS. It displays all 4,126 DPWH projects on an interactive map with advanced features.
+
+**Quick start:**
+
+```bash
+cd nearest_shape_analysis/web
+python -m http.server 8001
+# Open http://localhost:8001 in your browser
+```
+
+**Features:**
+
+- **Multiple map styles** — Streets, Satellite, Terrain, and Dark modes
+- **Distance-based filtering** — Filter projects by proximity to barangay (8 configurable bins: <10m, 10-50m, 50-100m, 100-250m, 250-500m, 500m-1km, 1-5km, >5km)
+- **Smart multi-marker support** — Automatic grouping for overlapping coordinates:
+  - Purple pins: Contract + Component at same location
+  - Yellow pins: Multiple entries at same location
+  - Navigation controls within popups to browse multiple entries
+- **Interactive popups** — Display project details including:
+  - Contract/Component ID
+  - Type of work and description
+  - Location (municipality, province)
+  - Nearest barangay and distance
+  - Infrastructure type
+  - Coordinates (latitude, longitude)
+- **WebGL rendering** — Optimized for displaying thousands of points smoothly
+- **Responsive design** — Works on desktop and mobile devices
+
+**Data processing pipeline:**
+
+```bash
+# 1. Extract nearest-match entries from parquet
+python -m nearest_shape_analysis.scripts.extract_nearest_and_no_psgc_to_csv \
+  --input parquet/001_projects_description_location_flattened_psgc_nearest.parquet \
+  --output-nearest nearest_shape_analysis/data/nearest_match_entries.csv
+
+# 2. Convert CSV to GeoJSON
+python nearest_shape_analysis/scripts/convert_csv_to_geojson.py
+
+# 3. Preprocess and group locations (builds popups, groups overlapping points)
+python nearest_shape_analysis/scripts/preprocess_locations.py
+```
+
+For deployment to GitHub Pages or other static hosting, simply push the `nearest_shape_analysis/web/` directory to your repository.
+
+**Architecture details:**
+
+- **Single-page application** — Pure HTML/CSS/JS (no build process required)
+- **GeoJSON data** — Pre-processed and grouped for optimal performance
+- **Layer filtering** — Uses MapLibre's `setFilter()` for instant filter updates without DOM manipulation
+- **Single popup instance** — Efficient popup management with content transitions
+- **State management** — Explicit visibility tracking for reliable filter behavior
+
+See `nearest_shape_analysis/web/README.md` for more details on the visualization architecture and performance optimizations.
 
 ### Configuration options
 
