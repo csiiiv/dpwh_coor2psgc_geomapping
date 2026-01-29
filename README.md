@@ -21,6 +21,9 @@ Designed for DPWH project data enrichment, but applicable to any Philippine coor
 
 ```
 DPWH_GEOMAP/
+├── .github/
+│   └── workflows/
+│       └── static.yml       # GitHub Actions workflow for auto-deploy to GitHub Pages
 ├── combined_geomap/          # Unified geomapper: config, single, batch, nearest scripts
 │   ├── config.py            # Path resolution (single/batch dirs), GeomapConfig dataclass
 │   ├── single.py            # Single-point backend wrapper (geomap_core)
@@ -140,7 +143,11 @@ The output parquet will include:
 
 The `nearest_shape_analysis/web/` directory contains a complete web-based visualization system powered by MapLibre GL JS. It displays all 4,126 DPWH projects on an interactive map with advanced features.
 
-**Quick start:**
+**Live demo:** https://csiiiv.github.io/dpwh_coor2psgc_geomapping/
+
+The site is automatically deployed to GitHub Pages on every push to the `master` branch via GitHub Actions. See `.github/workflows/static.yml` for the deployment configuration.
+
+**Quick start (local development):**
 
 ```bash
 cd nearest_shape_analysis/web
@@ -181,7 +188,22 @@ python nearest_shape_analysis/scripts/convert_csv_to_geojson.py
 python nearest_shape_analysis/scripts/preprocess_locations.py
 ```
 
-For deployment to GitHub Pages or other static hosting, simply push the `nearest_shape_analysis/web/` directory to your repository.
+**Deployment:**
+
+The project includes an automated GitHub Actions workflow (`.github/workflows/static.yml`) that deploys the web visualization to GitHub Pages whenever changes are pushed to the `master` branch.
+
+**To enable GitHub Pages:**
+1. Go to repository Settings → Pages
+2. Set Source to "GitHub Actions"
+3. The workflow will automatically deploy on the next push
+
+**Manual deployment:**
+- Trigger the workflow manually from the Actions tab
+- The site will be deployed to: `https://<username>.github.io/dpwh_coor2psgc_geomapping/`
+
+**Alternative static hosting:**
+- The `nearest_shape_analysis/web/` directory can be deployed to any static hosting service (Netlify, Vercel, etc.)
+- Simply upload or connect the directory as your site root
 
 **Architecture details:**
 
